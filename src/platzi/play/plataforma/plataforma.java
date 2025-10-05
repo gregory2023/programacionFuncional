@@ -3,7 +3,10 @@ package platzi.play.plataforma;
 import platzi.play.contenido.Pelicula;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+
+import static java.util.stream.Collectors.toList;
 
 public class plataforma {
     private String nombre;
@@ -18,11 +21,10 @@ public class plataforma {
         this.contenido.add(pelicula);
     }
 
-    public void mostrarTitulos(){
-
-        for (Pelicula pelicula : contenido) {
-            System.out.println(pelicula.getTitulo());
-        }
+    public List<String> getTitulos(){
+        return contenido.stream()
+                .map(Pelicula::getTitulo)
+                .toList();
     }
 
     public void eliminarPelicula(Pelicula elemento){
@@ -32,18 +34,31 @@ public class plataforma {
     }
 
     public Pelicula buscarPorTitulo(String titulo) {
-        for (Pelicula pelicula : contenido) {
-            if (pelicula.getTitulo().equalsIgnoreCase(titulo)) {
-                return pelicula;
-            }
-        }
-        return null;
+
+        return  contenido.stream()
+                .filter(Pelicula->Pelicula.getTitulo().equalsIgnoreCase(titulo))
+                .findFirst()
+                .orElse(null);
     }
 
+    public int getDuracionTotal(){
+        return contenido.stream()
+                .mapToInt(Pelicula::getDuracion)
+                .sum();
+    }
+
+    public List<Pelicula> getPeliculasPopulares(int limite){
+        return contenido.stream()
+                .sorted(Comparator.comparingDouble(Pelicula::getCalificacion).reversed())
+                .limit(limite)
+                .toList();
+    }
 
     public List<Pelicula> getContenido() {
         return contenido;
     }
+
+    
 
     public String getNombre() {
         return nombre;

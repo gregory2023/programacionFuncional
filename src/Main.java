@@ -3,21 +3,25 @@ import platzi.play.plataforma.Usuario;
 import platzi.play.plataforma.plataforma;
 import platzi.play.util.ScannerUtils;
 
+import java.util.List;
+
 public class Main {
 
     public static final String NOMBRE_PLATAFORMA =  "PLATZI PLAY";
     public static final String VERSION = "1.0.0" ;
-    public static final int SALIR = 5;
+    public static final int SALIR = 6;
     public static final int AGREGAR = 1;
     public static final int MOSTRARTODO = 2;
     public static final int BUSCAR_POR_NOMBRE = 3;
     public static final int ELIMINAR=4;
+    public static final int VER_POPULARES=5;
 
     public static void main (String[] args){
         plataforma Miplataforma = new plataforma(NOMBRE_PLATAFORMA);
         System.out.println("PLATZI PLAY " +  VERSION);
 
         cargarPeliculas(Miplataforma);
+        System.out.println("MAS DE " + Miplataforma.getDuracionTotal() + " DE MINUTOS DE CONTENIDO\n");
 
         while(true){
 
@@ -26,7 +30,8 @@ public class Main {
                     "2. Mostrar todo el contenido\n" +
                     "3. Buscar por título\n" +
                     "4. Eliminar\n" +
-                    "5. Salir");
+                    "5  Ver peliculas populares\n"+
+                    "6. Salir");
 
             switch (opc){
 
@@ -39,8 +44,8 @@ public class Main {
                     Miplataforma.agregarPelicula(miPelicula);
                 }
                 case MOSTRARTODO->{
-
-                    Miplataforma.mostrarTitulos();
+                    List<String> titulos = Miplataforma.getTitulos();
+                    titulos.forEach(System.out::println);
                 }
 
                 case BUSCAR_POR_NOMBRE-> {
@@ -51,6 +56,11 @@ public class Main {
                   }else {
                       System.out.println(nombreBuscado+ " Pelicula no encontrada en la " + NOMBRE_PLATAFORMA);
                   }
+                }
+                case VER_POPULARES -> {
+                    int cantidadRegistros = ScannerUtils.capturarNumero("Que cantidad de titulos quieres ver ");
+                    List<Pelicula> Populares = Miplataforma.getPeliculasPopulares(cantidadRegistros);
+                    Populares.forEach(pelicula -> System.out.println(pelicula.obtenerFichaTecnica()));
                 }
                 case ELIMINAR -> {
                     String nombreEliminar = ScannerUtils.capturarTexto("Ingres el nombre de la pelicula que quiere eliminar");
