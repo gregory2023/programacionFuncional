@@ -1,5 +1,8 @@
 package platzi.play.util;
 
+import platzi.play.contenido.Genero;
+
+import java.util.Locale;
 import java.util.Scanner;
 
 public class ScannerUtils {
@@ -38,5 +41,26 @@ public class ScannerUtils {
 
         double dato = SC.nextDouble();
         return dato;
+    }
+
+   public static Genero capturarGenero(String mensaje){
+
+        while (true){
+
+            System.out.println(mensaje + "...opciones ");
+            for(Genero genero: Genero.values()){
+                System.out.println(genero.name());
+            }
+
+            System.out.println("cual quieres");
+            String entrada = SC.nextLine();
+
+            try {
+                return Genero.valueOf(entrada.toUpperCase());
+
+            }catch (Exception e){
+                System.out.println("OPCION INVALIDA " + mensaje);
+            }
+        }
     }
 }

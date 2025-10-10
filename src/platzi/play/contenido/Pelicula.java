@@ -10,9 +10,12 @@ public class Pelicula {
     public LocalDate fechaEstreno;
     public double calificacion;
     public boolean disponible;
-    public String genero;
+    public Genero genero;
+    public Idioma idioma;
+    public CalidadVideo calidadVideo;
 
-    public Pelicula(String titulo, int duracion, String genero) {
+
+    public Pelicula(String titulo, int duracion, Genero genero) {
         this.titulo = titulo;
         this.duracion = duracion;
         this.genero = genero;
@@ -20,7 +23,7 @@ public class Pelicula {
         this.disponible = true;
     }
 
-    public Pelicula(String titulo, int duracion, String genero, double calificacion) {
+    public Pelicula(String titulo, int duracion, Genero genero, double calificacion) {
         this(titulo, duracion, genero);
         this.calificar(calificacion);
     }
@@ -97,11 +100,11 @@ public class Pelicula {
         this.disponible = disponible;
     }
 
-    public String getGenero() {
+    public Genero getGenero() {
         return genero;
     }
 
-    public void setGenero(String genero) {
+    public void setGenero(Genero genero) {
         this.genero = genero;
     }
 }
