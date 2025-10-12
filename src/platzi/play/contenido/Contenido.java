@@ -2,7 +2,7 @@ package platzi.play.contenido;
 
 import java.time.LocalDate;
 
-public class Contenido {
+public abstract class Contenido {
 
     public String titulo;
     public String descripcion = "buen contenido";
@@ -27,16 +27,11 @@ public class Contenido {
         this(titulo, duracion, genero);
         this.calificar(calificacion);
     }
-    public void reproducir(){
-
-        System.out.println("Reproduciendo pelicula " + titulo);
-    }
+    public abstract void reproducir();
 
     public String obtenerFichaTecnica(){
-
         return titulo + "\ncalificacion : " + calificacion + "\nAño de estreno ("+fechaEstreno+")" + "\nDescripcion : " + descripcion;
     }
-
     public void calificar(Double calificacion){
 
         if(calificacion>= 0 && calificacion<=5){
@@ -45,10 +40,7 @@ public class Contenido {
             System.out.println("valor invalido");
         }
     }
-
     public boolean esPopular (Double calificacion){
-
-
         return calificacion>=4;
     }
 
