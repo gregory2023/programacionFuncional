@@ -16,4 +16,8 @@ public class Documental extends Contenido{
     public String getNarrador() {
         return narrador;
     }
+
+    public void reproducir(){
+        System.out.println("Reproduciendo Documental " + getTitulo() + " Narrado por " +getNarrador());
+    }
 }
