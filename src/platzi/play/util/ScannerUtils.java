@@ -21,10 +21,12 @@ public class ScannerUtils {
 
             System.out.println("OPCION INVALIDA " + mensaje);
             SC.next();
+            SC.nextLine();
 
         }
         int dato = SC.nextInt();
         SC.nextLine();
+
 
         return dato;
     }
@@ -40,6 +42,7 @@ public class ScannerUtils {
         }
 
         double dato = SC.nextDouble();
+        SC.nextLine();
         return dato;
     }
 

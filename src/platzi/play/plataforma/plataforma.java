@@ -1,8 +1,6 @@
 package platzi.play.plataforma;
 
-import platzi.play.contenido.Contenido;
-import platzi.play.contenido.Genero;
-import platzi.play.contenido.ResumenContenido;
+import platzi.play.contenido.*;
 import platzi.play.exepcion.ContenidoExistenteExeption;
 import platzi.play.util.fileUtils;
 
@@ -24,8 +22,8 @@ public class plataforma {
         if(contenido !=null){
             throw new ContenidoExistenteExeption(contenido.titulo);
         }
-        fileUtils.escribirContenido(contenido);
-        this.contenido.add(contenido);
+        fileUtils.escribirContenido(elemento);
+        this.contenido.add(elemento);
     }
 
     public void reproducir(Contenido contenido){
@@ -65,7 +63,18 @@ public class plataforma {
                 .findFirst()
                 .orElse(null);
     }
-
+    public List<Pelicula>  getPeliculas(){
+        return contenido.stream()
+                .filter(contenido -> contenido instanceof Pelicula)
+                .map(cntenidoFiltrado ->(Pelicula)cntenidoFiltrado)
+                .toList();
+    }
+    public List<Documental>  getDocumentales(){
+        return contenido.stream()
+                .filter(contenido -> contenido instanceof Documental)
+                .map(cntenidoFiltrado ->(Documental)cntenidoFiltrado)
+                .toList();
+    }
     public int getDuracionTotal(){
         return contenido.stream()
                 .mapToInt(Contenido::getDuracion)

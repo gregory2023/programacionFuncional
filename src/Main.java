@@ -13,7 +13,7 @@ public class Main {
     public static final String VERSION = "1.0.0" ;
 
     //opciones de menu con numeros constantes lo utilizo para este proyecto porque es pequeñito sino me inclino por enums
-    public static final int SALIR = 10;
+    public static final int SALIR = 11;
     public static final int AGREGAR = 1;
     public static final int MOSTRARTODO = 2;
     public static final int BUSCAR_POR_NOMBRE = 3;
@@ -22,7 +22,8 @@ public class Main {
     public static final int VER_PELICULA_POR_DURACION =6;
     public static final int VER_PELICULA_POR_CAlIFICACION =7;
     public static final int VER_PELICULA_POR_GENERO =8;
-    public static final int REPRODUCIR=9;
+    public static final int REPRODUCIR=10;
+    public static final int VER_POR_TIPO_CONTENIDO=9;
 
 
     public static void main (String[] args){
@@ -43,8 +44,9 @@ public class Main {
                     "6. Ver peliculas por duracion\n"+
                     "7. Ver por calificacion\n"+
                     "8. Ver por Genero\n" +
-                    "9. Reproducir\n" +
-                    "10. Salir");
+                    "9. Ver pòr tipo de contenido\n" +
+                    "10. Reproducir\n" +
+                    "11. Salir");
 
             switch (opc){
 
@@ -53,6 +55,7 @@ public class Main {
                     Genero genero = ScannerUtils.capturarGenero("cual es el genero ");
                     int duracion = ScannerUtils.capturarNumero("duracion del contenido");
                     double calificacion = ScannerUtils.capturarDecimal("calificacion del contenido");
+
 
                         try{
                             if(opcionContenido == 1) {
@@ -108,6 +111,17 @@ public class Main {
                     Genero genero = Genero.valueOf(ScannerUtils.capturarTexto("ingrese el genero que quiero ver"));
                     List<Contenido> contenidoGenero =  Miplataforma.buscarPorGenero(genero);
                     contenidoGenero.forEach(Pelicula -> System.out.println(Pelicula.obtenerFichaTecnica()));
+                }
+
+                case VER_POR_TIPO_CONTENIDO ->{
+                    int opcionContenido = ScannerUtils.capturarNumero("Que tipo de contenido quiere agregar\n1.Peliculas\n2.Documental");
+                    if (opcionContenido==1){
+                        List<Pelicula> Peliculas = Miplataforma.getPeliculas();
+                        Peliculas.forEach(pelicula ->  System.out.println(pelicula.obtenerFichaTecnica()));
+                    }else {
+                        List<Documental> documentals = Miplataforma.getDocumentales();
+                        documentals.forEach(pelicula ->  System.out.println(pelicula.obtenerFichaTecnica()));
+                    }
                 }
                 case  REPRODUCIR->{
                     String nombre = ScannerUtils.capturarTexto("Ingrese el nombre del contenido");
