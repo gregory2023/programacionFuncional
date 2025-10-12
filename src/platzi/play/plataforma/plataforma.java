@@ -1,17 +1,17 @@
 package platzi.play.plataforma;
 
+import platzi.play.contenido.Contenido;
 import platzi.play.contenido.Genero;
-import platzi.play.contenido.Pelicula;
 import platzi.play.contenido.ResumenContenido;
-import platzi.play.exepcion.PeliculaExistenteExeption;
+import platzi.play.exepcion.ContenidoExistenteExeption;
 import platzi.play.util.fileUtils;
 
 import java.util.*;
 
 public class plataforma {
     private String nombre;
-    private List<Pelicula> contenido;
-    private Map<Pelicula,Integer> vizualizaciones;
+    private List<Contenido> contenido;
+    private Map<Contenido,Integer> vizualizaciones;
 
     public plataforma(String nombre){
         this.nombre = nombre;
@@ -19,30 +19,30 @@ public class plataforma {
         this.vizualizaciones = new HashMap<>();
     }
 
-    public void agregarPelicula(Pelicula pelicula){
-        Pelicula contenido = this.buscarPorTitulo(pelicula.getTitulo());
+    public void agregarPelicula(Contenido elemento){
+        Contenido contenido = this.buscarPorTitulo(elemento.getTitulo());
         if(contenido !=null){
-            throw new PeliculaExistenteExeption(contenido.titulo);
+            throw new ContenidoExistenteExeption(contenido.titulo);
         }
-        fileUtils.escribirContenido(pelicula);
-        this.contenido.add(pelicula);
+        fileUtils.escribirContenido(contenido);
+        this.contenido.add(contenido);
     }
 
-    public void reproducir(Pelicula pelicula){
-        int conteoVisualizaciones = vizualizaciones.getOrDefault(pelicula,0);
-        System.out.println("la pelicula " + pelicula.getTitulo() + " ha sido reproducida " + conteoVisualizaciones + " de veces ");
+    public void reproducir(Contenido contenido){
+        int conteoVisualizaciones = vizualizaciones.getOrDefault(contenido,0);
+        System.out.println("la contenido " + contenido.getTitulo() + " ha sido reproducida " + conteoVisualizaciones + " de veces ");
 
-        this.contadorVizualizaciones(pelicula);
-        pelicula.reproducir();
+        this.contadorVizualizaciones(contenido);
+        contenido.reproducir();
     }
-    public void contadorVizualizaciones(Pelicula pelicula){
-        int conteoActual=vizualizaciones.getOrDefault(pelicula,0);
-        vizualizaciones.put(pelicula,conteoActual+1);
+    public void contadorVizualizaciones(Contenido contenido){
+        int conteoActual=vizualizaciones.getOrDefault(contenido,0);
+        vizualizaciones.put(contenido,conteoActual+1);
     }
 
     public List<String> getTitulos(){
         return contenido.stream()
-                .map(Pelicula::getTitulo)
+                .map(Contenido::getTitulo)
                 .toList();
     }
 
@@ -53,13 +53,13 @@ public class plataforma {
     }
 
 
-    public void eliminarPelicula(Pelicula elemento){
+    public void eliminarPelicula(Contenido elemento){
 
         this.contenido.remove(elemento);
 
     }
 
-    public Pelicula buscarPorTitulo(String titulo) {
+    public Contenido buscarPorTitulo(String titulo) {
         return  contenido.stream()
                 .filter(Pelicula->Pelicula.getTitulo().equalsIgnoreCase(titulo))
                 .findFirst()
@@ -68,43 +68,43 @@ public class plataforma {
 
     public int getDuracionTotal(){
         return contenido.stream()
-                .mapToInt(Pelicula::getDuracion)
+                .mapToInt(Contenido::getDuracion)
                 .sum();
     }
 
-    public List<Pelicula> getPeliculasPopulares(int limite){
+    public List<Contenido> getPeliculasPopulares(int limite){
         return contenido.stream()
-                .sorted(Comparator.comparingDouble(Pelicula::getCalificacion).reversed())
+                .sorted(Comparator.comparingDouble(Contenido::getCalificacion).reversed())
                 .limit(limite)
                 .toList();
     }
 
-    public List<Pelicula> getRangoPelicula(int mimimo , int maximo){
+    public List<Contenido> getRangoPelicula(int mimimo , int maximo){
         return contenido.stream()
                 .filter(pelicula -> pelicula.getDuracion() >= mimimo && pelicula.getDuracion() <= maximo)
                 .toList();
     }
 
-    public Pelicula MejorPeliculaCalificacion(){
+    public Contenido MejorPeliculaCalificacion(){
         return contenido.stream()
-                .max(Comparator.comparing(Pelicula::getCalificacion))
+                .max(Comparator.comparing(Contenido::getCalificacion))
                 .orElse(null);
     }
 
-    public Pelicula peorPeliculaCalificacion(){
+    public Contenido peorPeliculaCalificacion(){
         return contenido.stream()
-                .min(Comparator.comparing(Pelicula::getCalificacion))
+                .min(Comparator.comparing(Contenido::getCalificacion))
                 .orElse(null);
     }
 
-    public List<Pelicula> buscarPorGenero(Genero genero){
+    public List<Contenido> buscarPorGenero(Genero genero){
         return contenido.stream()
                 .filter(contenido->contenido.getGenero().equals(genero))
                 .toList();
 
     }
 
-    public List<Pelicula> getContenido() {
+    public List<Contenido> getContenido() {
         return contenido;
     }
 

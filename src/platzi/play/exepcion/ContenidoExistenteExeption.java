@@ -1,8 +1,8 @@
 package platzi.play.exepcion;
 
-public class PeliculaExistenteExeption extends RuntimeException{
+public class ContenidoExistenteExeption extends RuntimeException{
 
-    public PeliculaExistenteExeption(String titulo) {
+    public ContenidoExistenteExeption(String titulo) {
         super(" El contenido  " + titulo + " ya existe ");
     }
 }

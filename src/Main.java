@@ -1,17 +1,9 @@
-import platzi.play.contenido.Genero;
-import platzi.play.contenido.Pelicula;
-import platzi.play.contenido.ResumenContenido;
-import platzi.play.exepcion.PeliculaExistenteExeption;
+import platzi.play.contenido.*;
+import platzi.play.exepcion.ContenidoExistenteExeption;
 import platzi.play.plataforma.plataforma;
 import platzi.play.util.ScannerUtils;
 import platzi.play.util.fileUtils;
 
-import java.io.File;
-import java.io.IOException;
-import java.net.SocketTimeoutException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.time.LocalDate;
 import java.util.List;
 
 public class Main {
@@ -57,75 +49,84 @@ public class Main {
             switch (opc){
 
                 case  AGREGAR ->{
-                    String nombre = ScannerUtils.capturarTexto("cual es el nombre del contenido");
-                    Genero genero = ScannerUtils.capturarGenero("cual es el genero que quiere ver");
-                    int duracion = ScannerUtils.capturarNumero("duracion de la pelicula");
+                    int opcionContenido = ScannerUtils.capturarNumero("Que tipo de contenido quiere agregar\n1.Peliculas\n2.Documental");
+                    Genero genero = ScannerUtils.capturarGenero("cual es el genero ");
+                    int duracion = ScannerUtils.capturarNumero("duracion del contenido");
                     double calificacion = ScannerUtils.capturarDecimal("calificacion del contenido");
-                    try{
-                        Pelicula miPelicula = new Pelicula(nombre,duracion,genero,calificacion);
-                        Miplataforma.agregarPelicula(miPelicula);
-                    }catch (PeliculaExistenteExeption e){
-                        System.out.println(e.getMessage());
+
+                        try{
+                            if(opcionContenido == 1) {
+                                String nombrePelicula = ScannerUtils.capturarTexto("cual es el nombre de la pelicula");
+                                Pelicula pelicula = new Pelicula(nombrePelicula, duracion, genero, calificacion);
+                                Miplataforma.agregarPelicula(pelicula);
+                            }else {
+                                String nombreDocumental = ScannerUtils.capturarTexto("cual es el nombre del documental");
+                                String narradorDocumental = ScannerUtils.capturarTexto("cual es el narrador documental");
+                                Documental documental = new Documental(nombreDocumental,duracion,genero,calificacion,narradorDocumental);
+                                Miplataforma.agregarPelicula(documental);
+                            }
+                        }catch (ContenidoExistenteExeption e){
+                            System.out.println(e.getMessage());
+                        }
                     }
 
-                }
                 case MOSTRARTODO->{
                     List<ResumenContenido> peliculasResumen = Miplataforma.getResumenes();
                     peliculasResumen.forEach(resumenContenido -> System.out.println(resumenContenido.titulo()));
                 }
 
                 case BUSCAR_POR_NOMBRE-> {
-                  String nombreBuscado = ScannerUtils.capturarTexto("Ingres el nombre de la pelicula");
-                  Pelicula pelicula = Miplataforma.buscarPorTitulo(nombreBuscado);
-                  if(pelicula != null){
-                      System.out.println(pelicula.obtenerFichaTecnica());
+                  String nombreBuscado = ScannerUtils.capturarTexto("Ingres el nombre de la contenido");
+                  Contenido contenido = Miplataforma.buscarPorTitulo(nombreBuscado);
+                  if(contenido != null){
+                      System.out.println(contenido.obtenerFichaTecnica());
                   }else {
-                      System.out.println(nombreBuscado+ " Pelicula no encontrada en la " + NOMBRE_PLATAFORMA);
+                      System.out.println(nombreBuscado+ " Contenido no encontrada en la " + NOMBRE_PLATAFORMA);
                   }
                 }
                 case VER_POPULARES -> {
                     int cantidadRegistros = ScannerUtils.capturarNumero("Que cantidad de titulos quieres ver ");
-                    List<Pelicula> Populares = Miplataforma.getPeliculasPopulares(cantidadRegistros);
+                    List<Contenido> Populares = Miplataforma.getPeliculasPopulares(cantidadRegistros);
                     Populares.forEach(pelicula -> System.out.println(pelicula.obtenerFichaTecnica()));
                 }
                 case VER_PELICULA_POR_DURACION -> {
                     int minimo = ScannerUtils.capturarNumero("Ingrese en minutos la duracion mimina");
                     int maxima = ScannerUtils.capturarNumero("ingrese en minutos la duracion maxima");
 
-                    List<Pelicula> randoDuracion = Miplataforma.getRangoPelicula(minimo,maxima);
+                    List<Contenido> randoDuracion = Miplataforma.getRangoPelicula(minimo,maxima);
                     randoDuracion.forEach(pelicula-> System.out.println(pelicula.obtenerFichaTecnica()));
 
                 }
                 case VER_PELICULA_POR_CAlIFICACION->{
-                    Pelicula mejorPelicula = Miplataforma.MejorPeliculaCalificacion();
-                    System.out.println("Mejor pelicula : " + mejorPelicula.titulo + " con la calificacion de " + mejorPelicula.calificacion);
-                    Pelicula peorPelicula = Miplataforma.peorPeliculaCalificacion();
-                    System.out.println("Peor pelicula : " + peorPelicula.titulo + " con la calificacion de " + peorPelicula.calificacion);
+                    Contenido mejorContenido = Miplataforma.MejorPeliculaCalificacion();
+                    System.out.println("Mejor pelicula : " + mejorContenido.titulo + " con la calificacion de " + mejorContenido.calificacion);
+                    Contenido peorContenido = Miplataforma.peorPeliculaCalificacion();
+                    System.out.println("Peor pelicula : " + peorContenido.titulo + " con la calificacion de " + peorContenido.calificacion);
 
                 }
                 case VER_PELICULA_POR_GENERO->{
                     Genero genero = Genero.valueOf(ScannerUtils.capturarTexto("ingrese el genero que quiero ver"));
-                    List<Pelicula> peliculaGenero =  Miplataforma.buscarPorGenero(genero);
-                    peliculaGenero.forEach(Pelicula -> System.out.println(Pelicula.obtenerFichaTecnica()));
+                    List<Contenido> contenidoGenero =  Miplataforma.buscarPorGenero(genero);
+                    contenidoGenero.forEach(Pelicula -> System.out.println(Pelicula.obtenerFichaTecnica()));
                 }
                 case  REPRODUCIR->{
                     String nombre = ScannerUtils.capturarTexto("Ingrese el nombre del contenido");
-                    Pelicula peliculaReproducir = Miplataforma.buscarPorTitulo(nombre);
-                    if(peliculaReproducir != null){
-                        Miplataforma.reproducir(peliculaReproducir);
+                    Contenido contenidoReproducir = Miplataforma.buscarPorTitulo(nombre);
+                    if(contenidoReproducir != null){
+                        Miplataforma.reproducir(contenidoReproducir);
                     }else{
-                        System.out.printf("Pelicula no encontrada en la " + NOMBRE_PLATAFORMA);
+                        System.out.printf("Contenido no encontrada en la " + NOMBRE_PLATAFORMA);
                     }
                 }
                 case ELIMINAR -> {
-                    String nombreEliminar = ScannerUtils.capturarTexto("Ingres el nombre de la pelicula que quiere eliminar");
-                    Pelicula pelicula = Miplataforma.buscarPorTitulo(nombreEliminar);
+                    String nombreEliminar = ScannerUtils.capturarTexto("Ingres el nombre de la contenido que quiere eliminar");
+                    Contenido contenido = Miplataforma.buscarPorTitulo(nombreEliminar);
 
-                    if (pelicula != null){
-                        Miplataforma.eliminarPelicula(pelicula);
-                        System.out.println(pelicula.getTitulo()+" se ha eliminado correctamente");
+                    if (contenido != null){
+                        Miplataforma.eliminarPelicula(contenido);
+                        System.out.println(contenido.getTitulo()+" se ha eliminado correctamente");
                     }else {
-                        System.out.println(nombreEliminar+ " Pelicula no encontrada en la " + NOMBRE_PLATAFORMA);
+                        System.out.println(nombreEliminar+ " Contenido no encontrada en la " + NOMBRE_PLATAFORMA);
                     }
                 }
 
